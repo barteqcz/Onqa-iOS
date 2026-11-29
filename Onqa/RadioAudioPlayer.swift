@@ -359,6 +359,16 @@ final class RadioAudioPlayer: NSObject, AVPlayerItemMetadataOutputPushDelegate {
 
     var currentStreamURL: URL? { (player.currentItem?.asset as? AVURLAsset)?.url }
 
+    /// True only when the active AVPlayer item is using this station's actual HQ URL.
+    var isPlayingHQStream: Bool {
+        guard
+            let hqStream = currentStation?.streamURLHQ,
+            let hqURL = URL(string: hqStream),
+            let currentStreamURL
+        else { return false }
+        return currentStreamURL == hqURL
+    }
+
     func play(_ station: RadioStation, useHQ: Bool) {
         resumeAfterInterruption = false
         intendsToPlay = true
