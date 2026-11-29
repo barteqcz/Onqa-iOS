@@ -196,7 +196,7 @@ struct MiniPlayerView: View {
                             .font(.title3.weight(.bold))
                             .lineLimit(1)
                             .minimumScaleFactor(0.75)
-                        if station.streamURLHQ?.isEmpty == false {
+                        if player.isPlayingHQStream {
                             HQBadge(color: accent)
                         }
                     }
